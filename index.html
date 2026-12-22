@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediodía · Paneles solares para tu casa</title>
+<meta name="claude:search" content="Web de una empresa ficticia de paneles solares para viviendas unifamiliares. Al hacer scroll, una casa en 3D pasa del amanecer a la noche mientras se montan los paneles, se despieza un módulo y se reparte la energía. Incluye ventajas, simulador de ahorro, testimonios de ejemplo, preguntas y contacto, en verdes y azules oscuros.">
+<meta name="description" content="Instalamos paneles solares en viviendas unifamiliares. Estudio gratis, precio cerrado y trámites incluidos. Calcula en un minuto cuánto bajaría tu factura de la luz.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06202B">
+<meta property="og:title" content="Tu tejado puede pagar la luz">
+<meta property="og:description" content="Paneles solares para viviendas unifamiliares. Estudio gratis y precio cerrado.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="assets/img/portada.jpg">
+<link rel="icon" href="assets/img/favicon.svg?v=20261222b" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css?v=20261222b">
+<noscript><style>.carga{display:none}.r{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+<a class="saltar" href="#ventajas">Saltar al contenido</a>
+
+<div class="carga" id="carga" role="status" aria-label="Cargando">
+  <div class="carga-mod" aria-hidden="true"></div>
+  <p><span id="cargaN">0</span> %</p>
+</div>
+
+<!-- Escenario 3D: queda fijo detrás de la película y del contacto -->
+<div class="mundo" aria-hidden="true"><canvas id="lienzo"></canvas></div>
+
+<header class="isla" id="isla">
+  <a class="marca" href="#inicio" aria-label="Mediodía, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 2h20l4 4v24H2V6z" fill="#BFE8B4"/><path d="M8 22a8 8 0 0 1 16 0z" fill="#06202B"/><path d="M6 25h20" stroke="#06202B" stroke-width="2"/></svg>
+    <span>Mediodía</span>
+  </a>
+  <nav class="enlaces" aria-label="Principal">
+    <a href="#ventajas">Ventajas</a><a href="#simulador">Simulador</a><a href="#pasos">Cómo trabajamos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton chico" href="#contacto">Pedir estudio</a>
+  <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" inert>
+  <nav aria-label="Menú móvil">
+    <a href="#ventajas">Ventajas</a><a href="#simulador">Simulador</a><a href="#pasos">Cómo trabajamos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="#contacto">Pedir estudio gratis</a>
+  </nav>
+</div>
+
+<main>
+<!-- ===================== PELÍCULA: un día entero en tu casa ===================== -->
+<section class="peli" id="inicio" aria-label="Un día entero con paneles solares">
+  <div class="plano">
+    <div class="cap on">
+      <h1><span class="l"><span>Tu tejado</span></span><span class="l"><span>puede pagar</span></span><span class="l"><span>la luz</span></span></h1>
+      <p class="sub">Instalamos paneles solares en viviendas unifamiliares. Precio cerrado, trámites incluidos y una factura que por fin baja.</p>
+      <div class="acc"><a class="boton" href="#contacto">Pedir estudio gratis <svg class="ic"><use href="#i-flecha"/></svg></a><span>Respuesta en 48 horas y sin compromiso</span></div>
+    </div>
+    <div class="cap">
+      <h2><span class="l"><span>Dieciséis paneles.</span></span><span class="l"><span>Dos días de obra.</span></span></h2>
+      <p>Fijamos los raíles a la estructura, sellamos cada anclaje y colocamos los módulos uno a uno. Dentro de casa, tu vida sigue igual.</p>
+      <p class="cuenta"><b id="puestos">0</b> de 16 colocados</p>
+    </div>
+    <div class="cap">
+      <h2><span class="l"><span>Capas finas que</span></span><span class="l"><span>aguantan décadas</span></span></h2>
+      <p>Un panel no tiene piezas móviles. Por eso casi no pide mantenimiento y sigue produciendo cuando otras cosas de la casa ya se han cambiado dos veces.</p>
+    </div>
+    <div class="cap">
+      <h2><span class="l"><span>Primero tu casa.</span></span><span class="l"><span>Luego, la red.</span></span></h2>
+      <p>La energía entra directa a tus enchufes. El excedente carga la batería y el resto sale a la red, que lo descuenta de tu factura.</p>
+    </div>
+    <div class="cap centro">
+      <h2><span class="l"><span>Y de noche, la casa</span></span><span class="l"><span>sigue encendida</span></span></h2>
+      <p>Lo que guardaste a mediodía alumbra la cena.</p>
+    </div>
+
+    <div class="ets" id="ets" aria-hidden="true">
+      <div class="et der" data-n="vidrio" data-c="2"><i></i><p><b>Vidrio templado</b>Aguanta granizo y deja pasar la luz</p></div>
+      <div class="et der" data-n="celdas" data-c="2"><i></i><p><b>Celdas de silicio</b>Convierten la luz en corriente</p></div>
+      <div class="et der" data-n="lamina" data-c="2"><i></i><p><b>Lámina trasera</b>Cierra el paso a la humedad</p></div>
+      <div class="et arriba" data-n="tejado" data-c="3"><i></i><p><b>Paneles</b><span data-kw>0</span> kW ahora mismo</p></div>
+      <div class="et der" data-n="bateria" data-c="3"><i></i><p><b>Batería</b>Cargando para la noche</p></div>
+      <div class="et arriba" data-n="red" data-c="3"><i></i><p><b>Red</b>El sobrante se compensa</p></div>
+    </div>
+
+    <nav class="ruta" id="ruta" aria-label="Recorrido por la casa">
+      <button type="button" aria-current="step"><i></i><span>Amanece</span></button><button type="button"><i></i><span>Se monta</span></button><button type="button"><i></i><span>Por dentro</span></button><button type="button"><i></i><span>Reparte</span></button><button type="button"><i></i><span>De noche</span></button>
+    </nav>
+
+    <div class="reloj" id="reloj" aria-hidden="true">
+      <svg viewBox="0 0 220 74"><path class="arco" d="M10 64 A100 72 0 0 1 210 64"/><path class="arco vivo" id="arcoV" d="M10 64 A100 72 0 0 1 210 64" pathLength="1"/><circle id="solR" r="6" cx="10" cy="64"/></svg>
+      <p><b id="hora">07:24</b><span><em data-kw>0</em> kW</span></p>
+      <small>Ejemplo con 16 paneles de 450 W</small>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FRASE ===================== -->
+<section class="frase" aria-label="Nuestra idea">
+  <p id="frase">Llevas años pagando una luz que <span class="ph pil" data-foto="frase1" data-t="Cielo"></span> cae gratis sobre tu casa. Vamos a ponerla a trabajar, desde el primer rayo <span class="ph pil" data-foto="frase2" data-t="Tejado"></span> hasta la última bombilla.</p>
+</section>
+
+<!-- ===================== VENTAJAS ===================== -->
+<section class="ventajas" id="ventajas">
+  <div class="caja cab">
+    <h2 class="r">Lo que cambia cuando la luz la pones tú</h2>
+    <p class="r">Cinco razones que notas en la cuenta del banco, en la casa y en el aire.</p>
+  </div>
+  <div class="modulo" id="modulo">
+    <article class="cel a">
+      <div><h3>Pagas menos cada mes</h3><p>La energía que usas mientras la produces no pasa por la comercializadora. No tiene precio, ni impuestos, ni peajes.</p></div>
+      <div class="v-dia" id="vDia" aria-hidden="true"></div>
+      <p class="pie">Un día cualquiera: en verde, las horas que cubre tu tejado</p>
+    </article>
+    <div class="cel vacia"></div>
+    <article class="cel b">
+      <svg class="v-aire" viewBox="0 0 200 120" aria-hidden="true"><path d="M8 40c30-26 56 22 92 0s58-20 92 2"/><path d="M8 64c34-24 60 24 96 0s56-18 88 0"/><path d="M8 88c28-22 60 20 92 0s60-20 92 0"/></svg>
+      <h3>Aire más limpio</h3><p>Cada kilovatio hora de tu tejado es uno que nadie quema por ti.</p>
+    </article>
+    <article class="cel c">
+      <svg class="v-precio" viewBox="0 0 520 170" preserveAspectRatio="none" aria-hidden="true"><path class="p1" pathLength="1" d="M0 120 L40 96 L72 118 L110 62 L150 90 L190 34 L228 78 L262 52 L300 104 L340 22 L382 74 L420 44 L462 92 L520 18"/><path class="p2" pathLength="1" d="M0 138 C160 134 360 142 520 136"/></svg>
+      <h3>Dejas de mirar la tarifa</h3><p>El precio de la red sube y baja cada hora. El de tu sol lleva fijo desde el día en que lo instalaste.</p>
+    </article>
+    <div class="cel vacia"></div>
+    <article class="cel d">
+      <div class="v-letra" id="vLetra" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><i></i></div>
+      <h3>Sube la letra de tu casa</h3><p>Producir energía propia mejora el certificado energético, el mismo que te piden al vender o alquilar.</p>
+    </article>
+    <article class="cel e">
+      <h3>Un tejado que trabaja veinticinco años</h3><p>Es la garantía de producción habitual entre fabricantes. Muchos paneles siguen dando luz después.</p>
+      <div class="v-anos" id="vAnos" aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== SIMULADOR ===================== -->
+<section class="simu" id="simulador">
+  <div class="caja">
+    <h2 class="r">Mueve tu factura.<br>Mira cuánto baja.</h2>
+    <div class="simu-g">
+      <form class="mandos r" onsubmit="return false">
+        <label for="factura">Lo que pagas de luz al mes</label>
+        <output id="facturaO" for="factura">110 €</output>
+        <input type="range" id="factura" min="50" max="300" step="5" value="110">
+        <fieldset><legend>Dónde está tu casa</legend>
+          <div class="chips"><input type="radio" name="zona" id="zs" value="1600" checked><label for="zs">Sur</label><input type="radio" name="zona" id="zc" value="1450"><label for="zc">Centro y Levante</label><input type="radio" name="zona" id="zn" value="1100"><label for="zn">Norte</label></div>
+        </fieldset>
+        <label class="inter"><input type="checkbox" id="bat" role="switch"><i></i><span>Añadir batería de 5 kWh</span></label>
+      </form>
+      <div class="res r">
+        <p class="gordo"><b id="ahorro">55</b><span>€ menos<br>al mes</span></p>
+        <svg class="curva" id="curva" viewBox="0 0 720 310" role="img" aria-label="Consumo y producción a lo largo del día">
+          <path id="cProd"/><path id="cUso"/><path id="cCons"/><g id="cHoras"></g>
+          <text id="tProd" text-anchor="middle">Lo que produce tu tejado</text><text id="tCons" text-anchor="end">Lo que gasta tu casa</text>
+        </svg>
+        <dl><div><dt>Paneles</dt><dd id="rPan">8</dd></div><div><dt>Inversión</dt><dd id="rInv">5.040 €</dd></div><div><dt>Se paga en</dt><dd id="rAnos">7,6 años</dd></div></dl>
+        <a class="boton osc" href="#contacto">Pedir el estudio con estos datos <svg class="ic"><use href="#i-flecha"/></svg></a>
+      </div>
+    </div>
+    <details class="sup"><summary>Cómo lo calculamos</summary><p>Es una estimación, no un presupuesto. Suponemos 0,19 € por kWh con impuestos, 16 € al mes de término fijo, excedentes a 0,06 € por kWh, paneles de 450 W y un coste de 900 € más 1.150 € por kWp instalado (3.200 € más con batería). Tu casa aprovecha al momento un 42 % de lo producido, o hasta un 78 % con batería. No incluye ayudas.</p></details>
+  </div>
+</section>
+
+<!-- ===================== PASOS ===================== -->
+<section class="pasos" id="pasos">
+  <div class="pista" id="pista">
+    <svg class="cable" id="cable" aria-hidden="true"><path class="c0"/><path class="c1" pathLength="1"/></svg>
+    <div class="paso intro"><h2>De tu tejado<br>a tu enchufe<br>en tres pasos</h2><p>Una sola empresa y una sola persona de contacto, de la primera visita al primer kilovatio.</p></div>
+    <article class="paso p1"><figure class="ph" data-foto="paso1" data-t="Técnico midiendo el tejado" data-m="1400 × 1000"></figure><div><h3>Medimos tu tejado</h3><p>Con tu factura y la dirección estudiamos sombras, orientación y consumo hora a hora. Recibes un precio cerrado, sin letra pequeña.</p></div></article>
+    <figure class="ph suelta s1" data-foto="detalle1" data-t="Detalle de los raíles" data-m="800 × 1000"></figure>
+    <article class="paso p2"><div><h3>Tramitamos e instalamos</h3><p>Licencia, legalización y alta de los excedentes corren de nuestra cuenta. La obra dura uno o dos días.</p></div><figure class="ph" data-foto="paso2" data-t="Equipo colocando módulos" data-m="1200 × 1500"></figure></article>
+    <figure class="ph suelta s2" data-foto="detalle2" data-t="Vista aérea de una casa terminada" data-m="1600 × 900"></figure>
+    <article class="paso p3"><figure class="ph" data-foto="paso3" data-t="Familia mirando la app" data-m="1400 × 1000"></figure><div><h3>Encendemos y seguimos cerca</h3><p>Te enseñamos la aplicación, revisamos el primer mes contigo y vigilamos la producción a distancia.</p></div></article>
+    <div class="enchufe" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="40"/><circle cx="100" cy="100" r="62"/><circle class="t" cx="76" cy="100" r="9"/><circle class="t" cx="124" cy="100" r="9"/></svg></div>
+  </div>
+</section>
+
+<!-- ===================== OPINIONES (textos de ejemplo: cambiar por reales) ===================== -->
+<section class="opis" id="opiniones">
+  <div class="caja cab"><h2 class="r">Casas que ya<br>miran al sol</h2><p class="r">Textos de ejemplo mientras llegan las opiniones reales de clientes.</p></div>
+  <div class="pila">
+    <article class="opi o1"><div class="ph" data-foto="opinion1" data-t="Retrato o casa de Rocío" data-m="1000 × 1200"></div><div class="tx"><span class="ej">Ejemplo</span><blockquote>Lo primero que hice fue poner la lavadora a las dos de la tarde. Ahora es casi una manía: miro el sol y pienso en la colada.</blockquote><p><b>Rocío Valderrama</b>Mairena del Aljarafe, 12 paneles</p></div></article>
+    <article class="opi o2"><div class="ph" data-foto="opinion2" data-t="Retrato o casa de Iker" data-m="1000 × 1200"></div><div class="tx"><span class="ej">Ejemplo</span><blockquote>Pensaba que en el norte no compensaba. Me enseñaron los números mes a mes, con el invierno incluido, y ahí dejé de darle vueltas.</blockquote><p><b>Iker Zubeldia</b>Getxo, 14 paneles y batería</p></div></article>
+    <article class="opi o3"><div class="ph" data-foto="opinion3" data-t="Retrato o casa de Amina y Pau" data-m="1000 × 1200"></div><div class="tx"><span class="ej">Ejemplo</span><blockquote>Subieron un martes y el miércoles por la tarde ya estaba todo recogido. Lo que más agradecimos fue no tener que pisar el ayuntamiento.</blockquote><p><b>Amina Belkacem y Pau Ferrer</b>Paterna, 10 paneles</p></div></article>
+  </div>
+</section>
+
+<!-- ===================== PREGUNTAS ===================== -->
+<section class="faq" id="preguntas">
+  <div class="caja faq-g">
+    <h2 class="r">Lo que todo el mundo pregunta antes de subir al tejado</h2>
+    <div class="lista r">
+      <details open><summary>¿Cuánto voy a ahorrar de verdad?</summary><p>Depende de tu consumo, de tu zona y de las horas en que gastas. El simulador te da una idea. El estudio gratis usa tu factura real y te enseña el ahorro mes a mes, también en diciembre.</p></details>
+      <details><summary>¿Y si está nublado o es de noche?</summary><p>Con nubes los paneles siguen produciendo, solo que menos. De noche tiras de la batería, si la tienes, o de la red como siempre. Nunca te quedas sin luz por tener paneles.</p></details>
+      <details><summary>¿Necesito batería?</summary><p>No es obligatoria. Interesa si pasas el día fuera y gastas sobre todo por la noche. Puedes empezar sin ella y añadirla más adelante si dejamos preparado un inversor híbrido.</p></details>
+      <details><summary>¿Qué permisos hacen falta?</summary><p>Lo habitual es una declaración responsable o licencia en tu ayuntamiento y la legalización de la instalación. Lo preparamos y lo presentamos por ti.</p></details>
+      <details><summary>¿Hay ayudas ahora mismo?</summary><p>Cambian según el municipio, la comunidad y la fecha. Muchos ayuntamientos bonifican el IBI y el ICIO, y la deducción en el IRPF tiene plazos que se revisan cada año. En el estudio te decimos cuáles siguen abiertas y las tramitamos.</p></details>
+      <details><summary>¿Se va a estropear mi tejado?</summary><p>Los raíles van fijados a la estructura con anclajes sellados, no apoyados en las tejas. Si vemos alguna teja dañada, te lo decimos y la cambiamos antes de empezar.</p></details>
+      <details><summary>¿Qué mantenimiento tienen?</summary><p>Muy poco. La lluvia hace casi todo el trabajo y basta con una limpieza y una revisión de vez en cuando. La aplicación avisa si algo produce menos de lo esperado.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="contacto" id="contacto">
+  <div class="con-g">
+    <div class="con-t">
+      <h2 class="r">Mañana vuelve<br>a salir el sol</h2>
+      <p class="r">Cuéntanos lo justo y te respondemos en 48 horas con un estudio gratis. Si no te compensa, también te lo diremos.</p>
+      <ul class="r">
+        <li><svg class="ic"><use href="#i-tel"/></svg><a href="tel:+34955000000">955 000 000</a></li>
+        <li><svg class="ic"><use href="#i-mail"/></svg><a href="mailto:hola@mediodia.example">hola@mediodia.example</a></li>
+        <li><svg class="ic"><use href="#i-hora"/></svg>Lunes a viernes, de 9 a 19 h</li>
+      </ul>
+    </div>
+    <form class="ficha r" id="ficha" novalidate>
+      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required><small></small></div>
+      <div class="dos"><div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required><small></small></div><div class="campo"><label for="cp">Código postal</label><input id="cp" name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" required><small></small></div></div>
+      <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required><small></small></div>
+      <div class="campo"><label for="gasto">Factura de luz al mes</label><input id="gasto" name="gasto" placeholder="Por ejemplo, 110 €"><small></small></div>
+      <label class="acepto"><input type="checkbox" id="acepto" required><i></i><span>He leído la <a href="legal.html#privacidad">política de privacidad</a></span></label>
+      <button class="boton" type="submit"><span>Pedir estudio gratis</span> <svg class="ic"><use href="#i-flecha"/></svg></button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+  <footer>
+    <p class="gigante" aria-hidden="true">mediodía</p>
+    <div class="fpie"><span>Proyecto conceptual de <a href="https://antoniodev-mauve.vercel.app/#proyectos">antonio.dev</a>. La marca, los datos y las opiniones son ficticios.</span><nav aria-label="Legal"><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a></nav><a href="#inicio">Volver arriba</a></div>
+  </footer>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-flecha" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="i-foto" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 256 256" fill="currentColor"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-hora" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+</svg>
+<script defer src="lib/gsap.min.js?v=20261222b"></script>
+<script defer src="lib/ScrollTrigger.min.js?v=20261222b"></script>
+<script defer src="fotos.js?v=20261222b"></script>
+<script defer src="web.js?v=20261222b"></script>
+<script defer src="lib/three.min.js?v=20261222b"></script>
+<script defer src="assets/3d/casa.js?v=20261222b"></script>
+<script defer src="mundo.js?v=20261222b"></script>
+</body>
+</html>
